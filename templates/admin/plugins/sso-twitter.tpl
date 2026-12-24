@@ -5,28 +5,31 @@
 		<div id="spy-container" class="col-12 px-0 mb-4" tabindex="0">
 			<div class="alert alert-info">
 				<ol>
-						<li>
-							Create a new App via the <a href="https://apps.twitter.com/">Twitter Apps Page</a> and then
-							paste your application details here. Your <em>Callback URL</em> is <code>http://your.domain/auth/twitter/callback</code>
-							(replace <code>your.domain</code> as necessary).
-						</li>
-						<li>
-							In the "Keys and Access Tokens" tab, you will find a "Consumer Key" and "Consumer Secret", paste these two
-							values into the corresponding fields below
-						</li>
-						<li>
-							Save and restart your NodeBB.
-						</li>
+					<li>
+						Create a new App via the <a href="https://developer.x.com/" target="_blank">X Developer Portal</a>.
+					</li>
+					<li>
+						In the App's <strong>User authentication settings</strong>, enable OAuth 2.0 and configure:
+						App permissions = <code>Read</code>, Type of App = <code>Web App, Automated App or Bot</code>,
+						Callback URI = <code>{baseUrl}/auth/twitter/callback</code>, Website URL = <code>{baseUrl}</code>.
+					</li>
+					<li>
+						In the <strong>Keys and tokens</strong> tab, copy the <strong>OAuth 2.0 Client ID</strong> and
+						<strong>OAuth 2.0 Client Secret</strong> and paste them into the fields below.
+					</li>
+					<li>
+						Save your changes.
+					</li>
 				</ol>
 			</div>
 			<form role="form" class="sso-twitter-settings">
 				<div class="mb-3">
-					<label for="key">API Key</label>
-					<input type="text" name="key" id="key" title="API Key" class="form-control" placeholder="API Key">
+					<label for="key">OAuth 2.0 Client ID</label>
+					<input type="text" name="key" id="key" title="OAuth 2.0 Client ID" class="form-control" placeholder="OAuth 2.0 Client ID" autocomplete="off">
 				</div>
 				<div class="mb-3">
-					<label for="secret">API Secret</label>
-					<input type="text" name="secret" id="secret" title="API Secret" class="form-control" placeholder="API Secret">
+					<label for="secret">OAuth 2.0 Client Secret</label>
+					<input type="password" name="secret" id="secret" title="OAuth 2.0 Client Secret" class="form-control" placeholder="OAuth 2.0 Client Secret" autocomplete="off">
 				</div>
 				<div class="form-check">
 					<input type="checkbox" class="form-check-input" id="disableRegistration" name="disableRegistration" />

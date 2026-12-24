@@ -1,8 +1,8 @@
 {
 	"id": "nodebb-plugin-sso-twitter",
-	"name": "NodeBB Twitter SSO",
-	"description": "NodeBB Plugin that allows users to login/register via their Twitter account.",
-	"url": "https://github.com/julianlam/nodebb-plugin-sso-twitter",
+	"name": "NodeBB X SSO",
+	"description": "NodeBB Plugin that allows users to login/register via their X account (OAuth 2.0 Authorization Code + PKCE).",
+	"url": "https://github.com/AllinProgram/nodebb-plugin-sso-twitter",
 	"library": "./library.js",
 	"hooks": [
 		{ "hook": "static:app.load", "method": "init" },
@@ -16,6 +16,7 @@
 		{ "hook": "action:user.create", "method": "actionUserCreate" },
 		{ "hook": "filter:user.getRegistrationQueue", "method": "filterUserGetRegistrationQueue" }
 	],
+	"languages": "./public/language",
 	"templates": "./templates",
 	"modules": {
 		"../admin/plugins/sso-twitter.js": "static/lib/admin.js"

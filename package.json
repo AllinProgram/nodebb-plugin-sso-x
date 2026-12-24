@@ -1,11 +1,11 @@
 {
   "name": "nodebb-plugin-sso-twitter",
-  "version": "4.0.0",
-  "description": "NodeBB Twitter SSO",
+  "version": "5.0.0",
+  "description": "NodeBB X SSO",
   "main": "library.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/julianlam/nodebb-plugin-sso-twitter"
+    "url": "https://github.com/AllinProgram/nodebb-plugin-sso-twitter"
   },
   "scripts": {
     "lint": "eslint ."
@@ -13,6 +13,7 @@
   "keywords": [
     "nodebb",
     "plugin",
+    "x",
     "twitter",
     "sso",
     "single sign on",
@@ -24,12 +25,12 @@
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/julianlam/nodebb-plugin-sso-twitter/issues"
+    "url": "https://github.com/AllinProgram/nodebb-plugin-sso-twitter/issues"
   },
   "readme": "",
   "readmeFilename": "README.md",
   "dependencies": {
-    "passport-twitter": "^1.0.4"
+    "passport-oauth2": "^1.8.0"
   },
   "devDependencies": {
     "eslint": "10.7.0",
