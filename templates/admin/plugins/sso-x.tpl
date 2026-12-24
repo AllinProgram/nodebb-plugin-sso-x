@@ -11,7 +11,7 @@
 					<li>
 						In the App's <strong>User authentication settings</strong>, enable OAuth 2.0 and configure:
 						App permissions = <code>Read</code>, Type of App = <code>Web App, Automated App or Bot</code>,
-						Callback URI = <code>{baseUrl}/auth/twitter/callback</code>, Website URL = <code>{baseUrl}</code>.
+						Callback URI = <code>{baseUrl}/auth/x/callback</code>, Website URL = <code>{baseUrl}</code>.
 					</li>
 					<li>
 						In the <strong>Keys and tokens</strong> tab, copy the <strong>OAuth 2.0 Client ID</strong> and
@@ -22,7 +22,7 @@
 					</li>
 				</ol>
 			</div>
-			<form role="form" class="sso-twitter-settings">
+			<form role="form" class="sso-x-settings">
 				<div class="mb-3">
 					<label for="key">OAuth 2.0 Client ID</label>
 					<input type="text" name="key" id="key" title="OAuth 2.0 Client ID" class="form-control" placeholder="OAuth 2.0 Client ID" autocomplete="off">

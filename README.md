@@ -6,11 +6,11 @@ This is a fork of [julianlam/nodebb-plugin-sso-twitter](https://github.com/julia
 
 ## Installation
 
-    npm install nodebb-plugin-sso-twitter
+    npm install nodebb-plugin-sso-x
 
 Or install directly from this repository:
 
-    npm install git+https://github.com/AllinProgram/nodebb-plugin-sso-twitter.git
+    npm install git+https://github.com/AllinProgram/nodebb-plugin-sso-x.git
 
 Then rebuild and restart NodeBB:
 
@@ -23,9 +23,9 @@ Then rebuild and restart NodeBB:
 2. Under **User authentication settings**, enable OAuth 2.0 with:
    - App permissions: `Read`
    - Type of App: `Web App, Automated App or Bot`
-   - Callback URI: `https://your.domain/auth/twitter/callback`
+   - Callback URI: `https://your.domain/auth/x/callback`
    - Website URL: `https://your.domain`
 3. From **Keys and tokens**, copy the **OAuth 2.0 Client ID** and **OAuth 2.0 Client Secret**.
 4. In NodeBB ACP → Plugins → X SSO, paste the Client ID and Client Secret and save.
 
-Existing configuration stored under the `sso-twitter` settings key is reused, so upgrading from the upstream plugin keeps the plugin settings page/route intact. Note that the previously stored OAuth 1.0a API Key/Secret will not work and must be replaced with the OAuth 2.0 Client ID/Secret.
+Login is exposed at `/auth/x` with the callback at `/auth/x/callback`; account association management uses `/deauth/x`.

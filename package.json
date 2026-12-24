@@ -1,11 +1,11 @@
 {
-  "name": "nodebb-plugin-sso-twitter",
+  "name": "nodebb-plugin-sso-x",
   "version": "5.0.0",
   "description": "NodeBB X SSO",
   "main": "library.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AllinProgram/nodebb-plugin-sso-twitter"
+    "url": "https://github.com/AllinProgram/nodebb-plugin-sso-x"
   },
   "scripts": {
     "lint": "eslint ."
@@ -25,7 +25,7 @@
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/AllinProgram/nodebb-plugin-sso-twitter/issues"
+    "url": "https://github.com/AllinProgram/nodebb-plugin-sso-x/issues"
   },
   "readme": "",
   "readmeFilename": "README.md",

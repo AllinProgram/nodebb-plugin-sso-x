@@ -1,8 +1,8 @@
 {
-	"id": "nodebb-plugin-sso-twitter",
+	"id": "nodebb-plugin-sso-x",
 	"name": "NodeBB X SSO",
 	"description": "NodeBB Plugin that allows users to login/register via their X account (OAuth 2.0 Authorization Code + PKCE).",
-	"url": "https://github.com/AllinProgram/nodebb-plugin-sso-twitter",
+	"url": "https://github.com/AllinProgram/nodebb-plugin-sso-x",
 	"library": "./library.js",
 	"hooks": [
 		{ "hook": "static:app.load", "method": "init" },
@@ -19,6 +19,6 @@
 	"languages": "./public/language",
 	"templates": "./templates",
 	"modules": {
-		"../admin/plugins/sso-twitter.js": "static/lib/admin.js"
+		"../admin/plugins/sso-x.js": "static/lib/admin.js"
 	}
 }

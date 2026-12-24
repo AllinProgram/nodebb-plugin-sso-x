@@ -15,7 +15,7 @@ const db = nodebb.require('./src/database');
 const constants = Object.freeze({
 	name: 'X',
 	admin: {
-		route: '/plugins/sso-twitter',
+		route: '/plugins/sso-x',
 		icon: 'fa-brands fa-x-twitter',
 	},
 });
@@ -30,20 +30,20 @@ const endpoints = Object.freeze({
 X.init = async function (data) {
 	const hostHelpers = nodebb.require('./src/routes/helpers');
 
-	hostHelpers.setupAdminPageRoute(data.router, '/admin/plugins/sso-twitter', (req, res) => {
-		res.render('admin/plugins/sso-twitter', {
+	hostHelpers.setupAdminPageRoute(data.router, '/admin/plugins/sso-x', (req, res) => {
+		res.render('admin/plugins/sso-x', {
 			title: constants.name,
 			baseUrl: nconf.get('url'),
 		});
 	});
 
-	hostHelpers.setupPageRoute(data.router, '/deauth/twitter', [data.middleware.requireUser], (req, res) => {
-		res.render('plugins/sso-twitter/deauth', {
+	hostHelpers.setupPageRoute(data.router, '/deauth/x', [data.middleware.requireUser], (req, res) => {
+		res.render('plugins/sso-x/deauth', {
 			service: constants.name,
 		});
 	});
 
-	data.router.post('/deauth/twitter', [data.middleware.requireUser, data.middleware.applyCSRF], async (req, res, next) => {
+	data.router.post('/deauth/x', [data.middleware.requireUser, data.middleware.applyCSRF], async (req, res, next) => {
 		try {
 			await X.deleteUserData(req.user.uid);
 			res.redirect(`${nconf.get('relative_path')}/me/edit`);
@@ -119,7 +119,7 @@ function setUserProfile(strategy) {
 			}
 
 			done(null, {
-				provider: 'twitter',
+				provider: 'x',
 				id: String(profile.id),
 				username: profile.username,
 				displayName: profile.name || profile.username,
@@ -130,14 +130,14 @@ function setUserProfile(strategy) {
 }
 
 X.filterAuthInit = async function (strategies) {
-	const { key, secret } = await meta.settings.get('sso-twitter');
+	const { key, secret } = await meta.settings.get('sso-x');
 	if (key && secret) {
 		const strategy = new OAuth2Strategy({
 			authorizationURL: endpoints.authorizationURL,
 			tokenURL: endpoints.tokenURL,
 			clientID: key,
 			clientSecret: secret,
-			callbackURL: `${nconf.get('url')}/auth/twitter/callback`,
+			callbackURL: `${nconf.get('url')}/auth/x/callback`,
 			state: true,
 			pkce: true,
 			scope: endpoints.scope,
@@ -147,8 +147,8 @@ X.filterAuthInit = async function (strategies) {
 				if (req.hasOwnProperty('user') && req.user.hasOwnProperty('uid') && req.user.uid > 0) {
 					// Save X-specific information to the user
 					await Promise.all([
-						user.setUserField(req.user.uid, 'twid', profile.id),
-						db.setObjectField('twid:uid', profile.id, req.user.uid),
+						user.setUserField(req.user.uid, 'xid', profile.id),
+						db.setObjectField('xid:uid', profile.id, req.user.uid),
 					]);
 					return done(null, req.user);
 				}
@@ -165,12 +165,12 @@ X.filterAuthInit = async function (strategies) {
 
 		useBasicAuthForTokenExchange(strategy);
 		setUserProfile(strategy);
-		passport.use('twitter', strategy);
+		passport.use('x', strategy);
 
 		strategies.push({
-			name: 'twitter',
-			url: '/auth/twitter',
-			callbackURL: '/auth/twitter/callback',
+			name: 'x',
+			url: '/auth/x',
+			callbackURL: '/auth/x/callback',
 			icon: constants.admin.icon,
 			icons: {
 				normal: 'fa-brands fa-x-twitter',
@@ -192,19 +192,19 @@ X.filterAuthInit = async function (strategies) {
 };
 
 X.filterAuthList = async function (data) {
-	const twitterId = await user.getUserField(data.uid, 'twid');
-	if (twitterId) {
+	const xId = await user.getUserField(data.uid, 'xid');
+	if (xId) {
 		data.associations.push({
 			associated: true,
-			url: `https://x.com/i/user/${twitterId}`,
-			deauthUrl: `${nconf.get('url')}/deauth/twitter`,
+			url: `https://x.com/i/user/${xId}`,
+			deauthUrl: `${nconf.get('url')}/deauth/x`,
 			name: constants.name,
 			icon: constants.admin.icon,
 		});
 	} else {
 		data.associations.push({
 			associated: false,
-			url: `${nconf.get('url')}/auth/twitter`,
+			url: `${nconf.get('url')}/auth/x`,
 			name: constants.name,
 			icon: constants.admin.icon,
 		});
@@ -224,22 +224,22 @@ X.addMenuItem = function (custom_header) {
 };
 
 X.deleteUserData = async function (data) {
-	const twid = await user.getUserField(data.uid, 'twid');
-	if (twid) {
-		await db.deleteObjectField('twid:uid', twid);
-		await db.deleteObjectField(`user:${data.uid}`, 'twid');
+	const xId = await user.getUserField(data.uid, 'xid');
+	if (xId) {
+		await db.deleteObjectField('xid:uid', xId);
+		await db.deleteObjectField(`user:${data.uid}`, 'xid');
 	}
 };
 
 X.filterUserWhitelistFields = function (data) {
-	data.whitelist.push('twid');
+	data.whitelist.push('xid');
 	return data;
 };
 
-X.login = async function (req, twid, handle, photos) {
-	const { disableRegistration } = await meta.settings.get('sso-twitter');
+X.login = async function (req, xId, handle, photos) {
+	const { disableRegistration } = await meta.settings.get('sso-x');
 
-	const uid = await X.getUidByTwitterId(twid);
+	const uid = await X.getUidByXId(xId);
 	if (uid) { // Existing User
 		return { uid };
 	}
@@ -257,7 +257,7 @@ X.login = async function (req, twid, handle, photos) {
 
 	// create or queue
 	return await user.createOrQueue(req, {
-		twid: twid,
+		xid: xId,
 		username: handle,
 		picture: picture,
 	});
@@ -274,13 +274,13 @@ X.filterUserCreate = async (hookData) => {
 };
 
 async function saveXSpecificData(targetObj, sourceObj) {
-	const { twid, picture } = sourceObj;
-	if (twid) {
-		const uid = await X.getUidByTwitterId(twid);
+	const { xid, picture } = sourceObj;
+	if (xid) {
+		const uid = await X.getUidByXId(xid);
 		if (uid) {
 			throw new Error('[[error:sso-account-exists, X]]');
 		}
-		targetObj.twid = twid;
+		targetObj.xid = xid;
 		if (picture) {
 			targetObj.picture = picture;
 			targetObj.uploadedpicture = picture;
@@ -290,16 +290,16 @@ async function saveXSpecificData(targetObj, sourceObj) {
 
 X.actionUserCreate = async (hookData) => {
 	const { uid } = hookData.user;
-	const twid = await user.getUserField(uid, 'twid');
-	if (twid) {
-		await db.setObjectField('twid:uid', twid, uid);
+	const xid = await user.getUserField(uid, 'xid');
+	if (xid) {
+		await db.setObjectField('xid:uid', xid, uid);
 	}
 };
 
 X.filterUserGetRegistrationQueue = async (hookData) => {
 	const { users } = hookData;
 	users.forEach((user) => {
-		if (user?.twid) {
+		if (user?.xid) {
 			user.sso = {
 				icon: 'fa-brands fa-x-twitter',
 				name: constants.name,
@@ -309,6 +309,6 @@ X.filterUserGetRegistrationQueue = async (hookData) => {
 	return hookData;
 };
 
-X.getUidByTwitterId = async function (twid) {
-	return await db.getObjectField('twid:uid', twid);
+X.getUidByXId = async function (xid) {
+	return await db.getObjectField('xid:uid', xid);
 };
